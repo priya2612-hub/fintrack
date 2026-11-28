@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinTrack - {{ 'Register' if mode == 'register' else 'Login' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+  <form class="auth-card" method="post" action="{{ url_for(mode) }}">
+    <h1>FinTrack</h1>
+    <p class="muted">{{ 'Create your account' if mode == 'register' else 'Log in to your account' }}</p>
+
+    {% for message in get_flashed_messages() %}
+      <p class="error">{{ message }}</p>
+    {% endfor %}
+
+    <label>Username</label>
+    <input type="text" name="username" required minlength="3">
+    <label>Password</label>
+    <input type="password" name="password" required minlength="6">
+
+    <button type="submit" class="btn primary">
+      {{ 'Register' if mode == 'register' else 'Login' }}
+    </button>
+
+    <p class="muted center">
+      {% if mode == 'register' %}
+        Already have an account? <a href="{{ url_for('login') }}">Login</a>
+      {% else %}
+        New here? <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </p>
+  </form>
+</body>
+</html>

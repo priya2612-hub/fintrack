@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinTrack - Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <h2>FinTrack</h2>
+    <nav>
+      <a class="active" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="#" id="navExpenses">Expenses</a>
+      <a href="{{ url_for('export_csv') }}">Reports</a>
+      <a href="#" id="navForecast">Forecast</a>
+      <a href="#" id="navBudget">Budget</a>
+    </nav>
+    <p class="muted user">Logged in as <strong>{{ username }}</strong><br><a href="{{ url_for('logout') }}">Logout</a></p>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1>Dashboard</h1>
+      <div class="actions">
+        <button class="btn" id="thisMonthBtn">This month</button>
+        <button class="btn" id="lastMonthBtn">Last month</button>
+        <button class="btn primary" id="addBtn">+ Add expense</button>
+      </div>
+    </header>
+
+    <div id="warning" class="warning hidden"></div>
+
+    <section class="cards">
+      <div class="card">
+        <h3>Summary<span id="monthLabel"></span></h3>
+        <div class="row"><span>Spent</span><strong id="sTotal">-</strong></div>
+        <div class="row"><span>Per day</span><strong id="sPerDay">-</strong></div>
+        <div class="row"><span>Entries</span><strong id="sCount">-</strong></div>
+        <div class="row"><span>Highest</span><strong id="sHighest">-</strong></div>
+        <div class="row"><span>Forecast</span><strong id="sForecast">-</strong></div>
+        <div class="budget">
+          <div class="row"><span id="bText">Budget</span><span id="bPercent"></span></div>
+          <div class="bar"><div id="bFill"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>By category</h3>
+        <div class="chart-box"><canvas id="pieChart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <h3>Monthly trend</h3>
+        <div class="chart-box"><canvas id="barChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="card" id="recent">
+      <div class="card-head">
+        <h3>Recent expenses</h3>
+        <button class="link-btn" id="viewAll">View all</button>
+      </div>
+      <div id="expenseList"></div>
+      <p id="emptyMsg" class="muted center hidden">No expenses yet. Click "+ Add expense".</p>
+    </section>
+  </main>
+</div>
+
+<dialog id="expenseDialog">
+  <form id="expenseForm">
+    <h3 id="dialogTitle">Add expense</h3>
+    <input type="hidden" id="expenseId">
+    <label>Amount (₹)</label>
+    <input type="number" id="amount" step="0.01" min="0.01" required>
+    <label>Category</label>
+    <select id="category" required>
+      {% for c in categories %}<option>{{ c }}</option>{% endfor %}
+    </select>
+    <label>Date</label>
+    <input type="date" id="date" required>
+    <label>Note</label>
+    <input type="text" id="note" maxlength="100">
+    <p id="formError" class="error hidden"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="cancelBtn">Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
